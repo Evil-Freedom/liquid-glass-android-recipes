@@ -1,4 +1,4 @@
-package com.keina.fitdna.ui
+package dev.example.glass.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect

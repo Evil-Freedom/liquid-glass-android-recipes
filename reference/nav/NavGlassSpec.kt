@@ -1,4 +1,4 @@
-package com.keina.fitdna.ui.nav
+package dev.example.glass.ui.nav
 
 /**
  * 导航胶囊的**唯一材质口径** —— 顶栏与底栏共用这一份。
@@ -8,7 +8,7 @@ package com.keina.fitdna.ui.nav
  * 底栏这条导航是用户明确认可的部件（"非常完美"）。它用的是 QWEA0 的
  * `LiquidGlassTabBar`（本地 fork AAR），不经过我们自己的 shader 管线。
  *
- * 顶栏（数据页 4 段 / 我的页 3 段）用的是**同一个组件类**，但过去是各配一套：
+ * 顶栏（显示页 4 段 / 设置页 3 段）用的是**同一个组件类**，但过去是各配一套：
  * 顶栏为了压住背后的紫蓝光晕，额外覆盖了三项观感值
  * （`enableDynamicBackground = false` / `saturation = 0.45` / `glassTint = 0x34FFFFFF`）。
  * 结果同一个类、同一份 AAR，同屏并排仍能读出"两种玻璃"。

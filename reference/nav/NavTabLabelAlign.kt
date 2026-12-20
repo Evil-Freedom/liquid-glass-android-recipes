@@ -1,4 +1,4 @@
-package com.keina.fitdna.ui.nav
+package dev.example.glass.ui.nav
 
 import android.view.Gravity
 import android.view.ViewGroup
@@ -36,7 +36,7 @@ import com.example.liquidglass.LiquidGlassTabBar
  *    （droplet 取的是**列盒**的尺寸，改 padding/文字盒不影响胶囊几何。）
  * 2. **没设 gravity** → TextView 退回默认左对齐，文字贴列边画，
  *    而选中胶囊按整列铺 → 看起来「文字贴在胶囊左边」。
- *    实测（「我的」页三段）：器械库列中心 389.5、字中心 319.5，**偏左 35dp**。
+ *    实测（「设置」页三段）：无障碍列中心 389.5、字中心 319.5，**偏左 35dp**。
  *    修法：TextView `gravity = CENTER`（盒撑满后即水平垂直双居中）。
  * 3. **字号 14sp** → 在 40dp 细条里顶得满满。底栏图标版是 10sp，
  *    顶栏没有图标辅助、纯靠文字表意，取 **11sp**。

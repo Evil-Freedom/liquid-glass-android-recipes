@@ -1,8 +1,9 @@
 # 液态胶囊 · 1:1 还原规格（底栏 + 顶栏 + 全部动效 / 图标）
 
+> 下面 62dp 为历史参考值。实际高度用 WRAP_CONTENT，API 34 模拟器 320dpi 实测外栏 130px。不要强行锁高。
+
 > 本文记录原生 Android 实测版本。跨栈移植需逐帧验证，尤其要确认拖动期间清透滴仍能采样图标和文字。
-> 参考实现：Android View + `QWEA0/Liquid-Glass-Android` v2.0.11；我们的项目源码与冻结参数在
-> `Zing-LiquidGlass-FX-Core-Pack-v1` / `Zing-GlassUI-ReusePack-v1` 两个包里。
+> [可运行的设置示例](../demo/) 使用 Android View + 修改版 v2.0.11。
 > 实测设备：780×1688 @320dpi（Android 15）。
 
 ---
@@ -14,7 +15,7 @@
 | 症状 | 真正的原因 | 修法 |
 |---|---|---|
 | **一片灰蒙蒙** | 只做了 `blur + 半透明白/tint`；或者把「纯 Compose 仿真玻璃」（渐变底 + 亮边线）拿来画胶囊；或者关闭了 `enableDynamicBackground` / tint 调太高 | 胶囊必须是**真实采样背景**的折射玻璃；`glassTint = 0x2AFFFFFF`（16% 白）不动；两条 bar 的 `enableDynamicBackground = true`；仿真玻璃只能用在 ≤52dp 的小控件上，**不能拿来画胶囊** |
-| **没有放大/液体感** | ① 选中胶囊只是「画出来的白色圆角块」，不是独立的玻璃透镜层；② 或虽是玻璃层，却开着背景模糊（清透放大镜变成磨砂块）；③ 或折射高度/斜面为 0、滴下面没有图标可折；④ 没有滑动拉伸 / 过冲 / 拖拽 | 单独一层 **droplet**（§3）：`enableBackdropBlur=false`、`cornerRadius=999f`、`bevelWidth=8dp`、`refractionHeight=4dp`、`dispersionStrength=0.04f`，它采样**标签行**（下面的图标与文字）；再照抄 §4 动效 |
+| **没有放大/液体感** | ① 选中胶囊只是「画出来的白色圆角块」，不是独立的玻璃透镜层；② 或虽是玻璃层，却开着背景模糊（清透放大镜变成磨砂块）；③ 或折射高度/斜面为 0、滴下面没有图标可折；④ 没有滑动拉伸 / 过冲 / 拖拽 | 单独一层 **droplet**（§3）：`enableBackdropBlur=false`、`cornerRadius=999f`、`bevelWidth=8dp`、`refractionHeight=4dp`、`dispersionStrength=0.04f`，它默认采样**父栏已经绘制的玻璃面、图标与文字**；再照抄 §4 动效 |
 
 **一句话拆开**：整条 bar 是**磨砂**的（模糊 + 16% 白 + 提饱和），选中**滴**是**清透**的（不模糊、边缘弯折、轻微色散），透过滴看选中图标时边缘被"推近"——这就是「放大」。整条都模糊 = 灰蒙；整条都不模糊 = 没层次。
 
@@ -33,12 +34,12 @@
 | 每列 | 垂直居中 LinearLayout，`gravity=CENTER`，padding 2dp / 7dp |
 | 图标 | `ImageView` **26×26dp**，24 网格白色描边矢量，线宽 2.2、圆头圆角 |
 | 文字 | 图标下 `topMargin=2dp`，**10sp**，`sans-serif-medium`，单行 |
-| 文案 / 图标 | 今日 `fd_ic_nav_today` · 计划 `plan` · 数据 `data` · 饮食 `diet` · 我的 `me` |
+| 文案 / 图标 | 网络、蓝牙、显示、声音、设置 |
 | 未选中文字色 | `0xB8FFFFFF`（72% 白；浅色背景自动翻黑，库按背光判断） |
 | 选中文字色 | `selectedTintColor = 0x2EFFFFFF`（18% 白；正是我们截图里选中字偏淡的样子） |
 | 整条按压缩放 | **关闭**（`enablePressEffect=false`，按压交给我们自己的滴动效） |
 
-> 图标路径在 `Zing-GlassUI-ReusePack-v1/assets/res/drawable/fd_ic_nav_*.xml`（24×24、白描边、运行时染色）。
+> [示例图标](../demo/app/src/main/res/drawable/) 使用 24×24 网格。
 
 ---
 
@@ -104,7 +105,7 @@ stretch = 0.22 × min(1, |dist| / (tab.width × 3))   // 最远拉伸 22%
 
 ### 4.3 视觉验收（动起来才对）
 
-- 点「今日 → 我的」：滴**先拉长再收拢**（横向最多 +22%、纵向 −12%），并**冲过**目标一点（1.1 过冲）再弹回。
+- 点「网络 → 设置」：滴**先拉长再收拢**（横向最多 +22%、纵向 −12%），并**冲过**目标一点（1.1 过冲）再弹回。
 - 拖滴经过其它图标：图标在滴的弧边被**弯折 / 推近**（放大镜感），滴内保持清晰不糊。
 - 滴永远不超出轨道两端（拉伸越大越贴边，像液体抵住壁）。
 
@@ -119,7 +120,7 @@ stretch = 0.22 × min(1, |dist| / (tab.width × 3))   // 最远拉伸 22%
 | 左右外边距 | 12dp |
 | 轨道圆角 | **20dp = 高 / 2**（全胶囊；不设则默认 14.2dp，滴 34.8dp 半径 17.4dp，滴比轨道更圆 → 弧线交叉"鼓出"） |
 | 条目 | `TabItem(title, null)` 纯文字分支（元数据/图标传 null，不建 ImageView） |
-| 文案 | 数据页：进度 / 复盘 / DNA / 小米；我的页：目标 / 器械库 / 设置 |
+| 文案 | 示例分组可用「屏幕、字体、壁纸」 |
 | 字号与版式 | post-pass：row/cell/label 宽高 `MATCH_PARENT`；cell 上下 padding 清零（保左右 4dp）；label `gravity=CENTER`、`textSize=12f` |
 | 文字色 | 未选 `0xB8FFFFFF`，选中 `0x2EFFFFFF` |
 | 材质缩放 | `scale=0.94`：只把 `refractionHeight` 与 `glassTint` alpha ×0.94（`0x2AFFFFFF → 0x27FFFFFF`），其它与底栏完全相同 |
@@ -153,8 +154,8 @@ stretch = 0.22 × min(1, |dist| / (tab.width × 3))   // 最远拉伸 22%
 
 | 用途 | 资源 |
 |---|---|
-| 底栏 5 图标 | `fd_ic_nav_today` `fd_ic_nav_plan` `fd_ic_nav_data` `fd_ic_nav_diet` `fd_ic_nav_me` |
-| 其它自绘图标（共 58 枚） | `Zing-GlassUI-ReusePack-v1/assets/res/drawable/fd_ic_*.xml` |
+| 底栏 5 图标 | ic_nav_network、ic_nav_bluetooth、ic_nav_display、ic_nav_sound、ic_nav_settings |
+
 | 规范 | 24×24 viewport，`strokeColor=#FFFFFFFF`，`strokeWidth=2.2`，round cap/join，运行时按前景色 tint |
 | 字体（数字等宽，非导航必需） | JetBrains Mono（OFL 1.1） |
 

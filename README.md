@@ -1,5 +1,9 @@
 # iOS 26 Liquid Glass on Android — field notes, presets & reference shaders
 
+**[Run the Android demo](demo/)** · [中文编译与移植说明](demo/README.md) · [Capsule behavior](docs/CAPSULE-1TO1.md)
+
+<p><img src="screenshots/settings.png" alt="Settings sample" width="270"> <img src="screenshots/grid.png" alt="Grid behind the tab bar" width="270"></p>
+
 What actually makes glass look like glass — and why most "liquid glass" implementations read as *frosted plastic*.
 
 This repo is the **recipe & tuning layer** distilled from a shipping dark-theme Android app (Jetpack Compose, minSdk 26) that uses:
@@ -91,7 +95,7 @@ Full code + measurements: [docs/TUNING.md](docs/TUNING.md) §3; working source: 
 
 ## 5. Motion is half the effect
 
-**Reproducing the Android bottom bar?** Start with [the capsule spec, §§3–4](docs/CAPSULE-1TO1.md) and [the material setup](reference/nav/NavGlassBarFrozen.kt). The host supplies a sibling backdrop. The frosted rail samples the page. A separate clear droplet samples the tab row, including icons and labels. Scaling a gradient behind those labels leaves their pixels unchanged.
+**Reproducing the Android bottom bar?** Start with [the capsule spec, §§3–4](docs/CAPSULE-1TO1.md) and [the material setup](reference/nav/NavGlassBarFrozen.kt). The host supplies a sibling backdrop. The frosted rail samples the page. The clear droplet samples the rendered parent bar, including its icons and labels. Scaling a gradient behind those labels leaves their pixels unchanged.
 
 In the measured app build, selection takes 380 ms with `OvershootInterpolator(1.1f)`. Horizontal stretch grows with travel distance up to 22% at three tab widths. Vertical compression is 0.55 times the stretch. Drag scale is 1.06 on both axes. The AAR owns this motion. Applying the examples below on top will change it.
 
@@ -131,10 +135,11 @@ reference/nav/                 working AAR material spec, frozen material applic
 reference/shader/              OriginGlassShader.kt (per-component AGSL: SDF + 7-tap dispersion +
                                adaptive tint + dual rim + inner shadow + dither), LiquidGlass.kt (band lens w/ RGB split)
 reference/motion/              LiquidSpring.kt, GyroGlow.kt
-screenshots/                   device captures (780×1688 @320 dpi) — bar, controls, before/after
+demo/                          runnable Android settings example with Gradle wrapper
+screenshots/                   emulator captures of the settings demo
 ```
 
-The `reference/` files are extracted from the shipping app (package `com.keina.fitdna.*`) and are **not a standalone library** — treat them as annotated reference implementations. The tuning notes are the primary deliverable.
+The [Android demo](demo/) uses the shared navigation sources directly. Other reference files are standalone examples of individual effects.
 
 ---
 
@@ -150,7 +155,7 @@ The `reference/` files are extracted from the shipping app (package `com.keina.f
 ## 9. License & credits
 
 - This repo's notes, snippets and reference code: **MIT** — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
-- [`QWEA0/Liquid-Glass-Android`](https://github.com/QWEA0/Liquid-Glass-Android) — MIT. The preset and library findings above come from integrating v2.0.11; our fork's AAR is not redistributed here.
+- [`QWEA0/Liquid-Glass-Android`](https://github.com/QWEA0/Liquid-Glass-Android) — MIT. The preset and library findings above come from integrating v2.0.11; the demo bundles a modified AAR with its [MIT license](demo/app/libs/LICENSE.txt).
 - [`Kyant0/AndroidLiquidGlass`](https://github.com/Kyant0/AndroidLiquidGlass) — Apache-2.0; its AGSL work explores the same effects on Compose Multiplatform and is worth reading alongside this.
 - [`chrisbanes/haze`](https://github.com/chrisbanes/haze) — Apache-2.0; used as the "blur-only" control in our comparisons.
 

@@ -1,4 +1,4 @@
-package com.keina.fitdna.ui.nav
+package dev.example.glass.ui.nav
 
 import android.os.Build
 import com.example.liquidglass.BlurMethod

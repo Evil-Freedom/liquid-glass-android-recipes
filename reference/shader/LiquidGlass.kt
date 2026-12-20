@@ -1,4 +1,4 @@
-package com.keina.fitdna.ui
+package dev.example.glass.ui
 
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
