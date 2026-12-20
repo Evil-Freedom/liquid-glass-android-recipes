@@ -91,10 +91,18 @@ Full code + measurements: [docs/TUNING.md](docs/TUNING.md) §3; working source: 
 
 ## 5. Motion is half the effect
 
+**Reproducing the Android bottom bar?** Start with [the capsule spec, §§3–4](docs/CAPSULE-1TO1.md) and [the material setup](reference/nav/NavGlassBarFrozen.kt). The host supplies a sibling backdrop. The frosted rail samples the page. A separate clear droplet samples the tab row, including icons and labels. Scaling a gradient behind those labels leaves their pixels unchanged.
+
+In the measured app build, selection takes 380 ms with `OvershootInterpolator(1.1f)`. Horizontal stretch grows with travel distance up to 22% at three tab widths. Vertical compression is 0.55 times the stretch. Drag scale is 1.06 on both axes. The AAR owns this motion. Applying the examples below on top will change it.
+
+For a WebView port, test a high-contrast grid and label strokes through the moving lens. Compare press, drag and release against the native control. Check whether performance fallbacks suspend displacement during touch. A still frame cannot verify this.
+
+### Optional motion for custom controls
+
 | Effect | Formula / source |
 |---|---|
 | Press deform | damped spring: stiffness 420, damping 28, output clamped to **±0.12** (= glass, not rubber). [`reference/motion/LiquidSpring.kt`](reference/motion/LiquidSpring.kt) |
-| Capsule morph on select | width `× (1 + 0.30·sin(π·t))`, position quadratic ease `1 − (1 − t)²` |
+| Custom capsule morph | width `× (1 + 0.30·sin(π·t))`, position quadratic ease `1 − (1 − t)²` |
 | Tilt-driven highlight | `TYPE_ROTATION_VECTOR` (orientation, not gyro rate) → light offset, normalised ±0.8, one-pole low-pass α = 0.1. [`reference/motion/GyroGlow.kt`](reference/motion/GyroGlow.kt) |
 
 ---
