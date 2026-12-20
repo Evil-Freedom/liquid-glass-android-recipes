@@ -1,6 +1,6 @@
 # 液态胶囊 · 1:1 还原规格（底栏 + 顶栏 + 全部动效 / 图标）
 
-> 目标：任何技术栈按这一份实现，静止与动态观感与我们的 App 一致。
+> 本文记录原生 Android 实测版本。跨栈移植需逐帧验证，尤其要确认拖动期间清透滴仍能采样图标和文字。
 > 参考实现：Android View + `QWEA0/Liquid-Glass-Android` v2.0.11；我们的项目源码与冻结参数在
 > `Zing-LiquidGlass-FX-Core-Pack-v1` / `Zing-GlassUI-ReusePack-v1` 两个包里。
 > 实测设备：780×1688 @320dpi（Android 15）。
@@ -61,7 +61,7 @@ dispersionStrength     = 0.04f
 
 ---
 
-## 4. 动效（逐帧公式，照抄即可 1:1）
+## 4. 动效（原生版本逐帧公式）
 
 ### 4.1 点击切换
 
