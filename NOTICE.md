@@ -18,9 +18,13 @@
   https://github.com/chrisbanes/haze
   Used only as a blur-only control during evaluation; not included.
 
-## Original work
+## Project contributions and AI assistance
 
-Unless noted otherwise, the documents, tuning numbers, measurement results and reference code in
-this repository are original work of the author and licensed under the MIT License (see LICENSE).
+The project owner directed the visual design, evaluated iterations and made publication decisions.
+AI tools performed parameter tuning, implementation, debugging, testing and documentation under
+the owner's direction. See [the development statement](README.md#how-we-used-ai).
+
+Unless otherwise noted, project contributions are distributed under the [MIT License](LICENSE).
+Third-party components retain their respective licenses and attribution.
 The files under `reference/` are extracted from a shipping app's source tree; public examples use generic package names. They are reference implementations, not a
 published library.

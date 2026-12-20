@@ -4,6 +4,12 @@
 
 A runnable Android sample with five tabs, a scrollable settings mock and a refraction grid. The rows are illustrations. They never read or change device settings.
 
+## AI-assisted development · AI 辅助开发
+
+The project owner set the visual goals, reviewed the results, and directed revisions. AI tools tuned the parameters, wrote the demo integration, ran tests, and prepared the documentation. The native glass tab bar and its gestures come from [Liquid-Glass-Android](https://github.com/QWEA0/Liquid-Glass-Android).
+
+项目负责人确定视觉目标、体验效果并指挥迭代。AI 负责具体调参、示例接入、排障、测试和文档整理。原生玻璃标签栏和手势来自上游库。详见[开发分工](../README.md#how-we-used-ai)和[第三方署名](../NOTICE.md)。
+
 ## Build & run
 
 Clone the **whole repository**. Open its `demo` directory in Android Studio, use JDK 17 and Android SDK Platform 35 with Build Tools 34.0.0, then run the app on API 26+. For the reference optical path use API 33 or newer with hardware acceleration. Gradle needs network access on the first build. Set ANDROID_HOME or use Android Studio's local.properties.

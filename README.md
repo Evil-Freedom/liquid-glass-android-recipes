@@ -16,6 +16,22 @@ This repo is the **recipe & tuning layer** distilled from a shipping dark-theme 
 
 ---
 
+## How we used AI
+
+I directed the visual design and decided what to publish. I described how the glass should look and feel, reviewed successive builds, and pointed out where the effect fell short. For example, I wanted the moving lens to visibly refract the icons underneath it. I asked for further changes when the result still looked like a tinted selection highlight.
+
+**AI tools did the parameter tuning under my direction.** They also wrote the integration and demo code, investigated rendering issues, ran tests, and drafted the documentation. I evaluated the results and decided which revisions to keep.
+
+The native tab bar, its glass droplet, and the built-in drag animation come from [Liquid-Glass-Android](https://github.com/QWEA0/Liquid-Glass-Android). This repository shares the integration, presets, measurements, and runnable example. See [NOTICE](NOTICE.md) for third-party credits and licenses.
+
+### AI 辅助开发说明
+
+我负责确定视觉方向、提出需求、体验每轮效果，并决定哪些改动可以接受、哪些成果适合公开。比如，我希望拖动胶囊时能看到下方图标发生折射。如果看起来还像一块半透明的选中底色，我就指出差异，让 AI 继续调整。
+
+**具体参数由 AI 在我的指挥下调试。** AI 还负责编写接入代码和示例程序、排查渲染问题、执行测试、整理文档。我根据实际效果反馈问题，决定保留哪些版本。
+
+原生标签栏、透明玻璃滴和内置拖动动画来自上游 Liquid-Glass-Android。本仓库分享接入方法、调参方案、测量记录和可运行示例。第三方署名和许可见 [NOTICE](NOTICE.md)。
+
 ## 1. The 8-layer recipe
 
 Blur is only layers 1–2. Skip any of 3–8 and the material stops reading as glass.
