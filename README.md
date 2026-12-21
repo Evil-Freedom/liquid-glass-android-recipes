@@ -1,6 +1,6 @@
 # iOS 26 Liquid Glass on Android — field notes, presets & reference shaders
 
-**[Run the Android demo](demo/)** · [中文编译与移植说明](demo/README.md) · [Capsule behavior](docs/CAPSULE-1TO1.md)
+**[Run the Android demo](demo/)** · [中文编译与移植说明](demo/README.md) · [Capsule behavior](docs/CAPSULE-1TO1.md) · [Full-bar glass, light & dark / 亮暗双主题调校](docs/FULL-BAR-MAGNIFICATION.md)
 
 <p><img src="screenshots/settings.png" alt="Settings sample" width="270"> <img src="screenshots/grid.png" alt="Grid behind the tab bar" width="270"></p>
 
